@@ -1,0 +1,16 @@
+tilted  m=4 n=9 D=72  small cuts=62268 max error=1.07e-14  S2 gap=2.252936573  S gap=3.891372248
+sparse  m=4 n=4 D=32  small cuts=5488 max error=5.33e-15  S2 gap=1.001305144  S gap=2.279514558
+tilted  m=6 n=9 D=108  small cuts=400 max error=1.11e-14  S2 gap=0.562545783  S gap=1.388927118
+sparse  m=6 n=4 D=48  small cuts=400 max error=4.44e-15  S2 gap=0.250020348  S gap=1.037567184
+tilted  m=8 n=9 D=144  small cuts=400 max error=1.02e-14  S2 gap=0.140625715  S gap=0.531800642
+sparse  m=8 n=4 D=64  small cuts=400 max error=4.88e-15  S2 gap=0.062500318  S gap=0.552450733
+Sparse family, q=1/4. Scaled von Neumann gap m^3 * gap / D
+   8  4.41960587
+  16  3.89093862
+  32  3.77325725
+  64  3.74792825
+ 128  3.74177074
+ 256  3.74024146
+ 512  3.73985977
+Predicted limit 3.73973259
+All checks passed.

@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={How much Gaussian entanglement can local spectra miss?},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, entanglement, marginal spectra, Chebyshev approximation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{I}
+\newcommand{\Soo}{S_{\rm vN}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{How much Gaussian entanglement\\can local spectra miss?}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed \(k\), we construct two connected pure Gaussian systems with the same reduced spectrum on every set of at most \(k\) oscillators. The mean occupation is \(25/44\) at every site. The one- and two-site spectra identify a particular half of the system, yet the entropy of that very half differs by an amount proportional to the system size. No permutation followed by single-site unitaries identifies the states.
+
+We also determine, up to constants, how the largest possible hidden R\'enyi-2 entropy per site decays with \(k\) under a uniform bound on the symplectic eigenvalues. The matching examples are signed rings coupled by local interferometers. In the same examples the von Neumann entropy gap per site decays only as \(k^{-3}\), with an explicit coefficient involving \(\zeta(3)\). Lean verifies the main connected construction, both entropy separations and the matrix bounds underlying the R\'enyi-2 rate.
+\end{abstract}
+
+\noindent\textbf{Keywords} \quad Gaussian entanglement, quantum marginal problem, local spectra, moment matching, signed cycles, Chebyshev approximation.\\
+\textbf{MSC 2020} \quad 81P40, 81P45, 15A18, 41A10, 05C50.
+
+\section{The local data identify the cut}
+
+Give an observer the eigenvalues of every reduced density operator on at most \(k\) sites, with the site labels attached. Can the observer infer the entanglement across a specified large cut? A Gaussian state is determined by its first and second quadrature moments. Passing from the reduced operators to their spectra discards the relative orientation of those moments. We quantify what can be lost.
+
+Each site is one oscillator, with \([x_i,p_j]=\mathrm i\delta_{ij}\). Write \(S_2=-\log\tr\rho^2\) and \(\Soo=-\tr\rho\log\rho\), in nats. We use \(N\) for the number of sites and \(\Delta S(A)=S_-(A)-S_+(A)\) for the difference between two states on the same labelled sites. All states in the constructions are centered and pure. Their entanglement is the entropy of a reduction across a bipartition.
+
+\begin{theorem}[Extensive ambiguity]\label{th:main}
+Let \(m\ge4\) be even and \(n\ge9\). On \(N=2mn\) sites there are two pure real Gaussian states with connected precision graphs, each with mean occupation \(25/44\) at every site. Their reduced spectra coincide on every set of fewer than \(m\) sites. There is a set \(A\) of \(N/2\) sites, uniquely specified by a rule using only one- and two-site spectra, for which
+\begin{equation}\label{eq:main}
+\boxed{\qquad \Delta \Soo(A)\ \ge\ \Delta S_2(A)
+      = 2n\log\frac{1+2^{-m}}{1-2^{-m}}>0 .\qquad}
+\end{equation}
+No site permutation and product of single-site unitaries can carry one state to the other.
+\end{theorem}
+
+Take \(m=2(\lfloor k/2\rfloor+1)\) for \(k\ge2\). For fixed \(k\), the coefficient of \(N\) in \eqref{eq:main} is positive and independent of \(n\). For instance, \(m=4\) gives \(N\log(17/15)/4\) nats. The assertion concerns spectra. Even a two-site quadrature measurement can distinguish a sign in the examples.
+
+\subsection{What happens as the cutoff grows?}
+Fix \(L>1\). Let \(R_k(L)\) be the supremum of \(|\Delta S_2(A)|/N\) over even \(N\), balanced cuts \(|A|=N/2\), and pairs of pure Gaussian states agreeing in reduced spectra through \(k\) sites. Require that all squared symplectic eigenvalues of all reductions lie in \([1,L]\), with the vacuum assigned the value one. Define
+\[
+     d=\lfloor k/2\rfloor+1,\qquad q=\frac{\sqrt L-1}{\sqrt L+1}.
+\]
+\begin{theorem}[Rate of the hidden entropy]\label{th:rate}
+For \(k\ge2\),
+\begin{equation}\label{eq:rate}
+ \boxed{\quad \frac{q^d}{d}\ \le\
+ \frac1{2d}\log\frac{1+q^d}{1-q^d}
+ \ \le\ R_k(L)\ \le\ \frac{q^d}{d(1-q)} .\quad}
+\end{equation}
+The middle lower bound is realized for arbitrarily large connected systems of maximum precision degree twelve, inequivalent even after arbitrary relabelling and single-site unitaries. On that family, with \(m=2d\) and \(L\) fixed,
+\begin{equation}\label{eq:zeta}
+ \frac{\Delta\Soo(A)}N\ \sim\ \frac{7\zeta(3)(L-1)}{4m^3}
+ \qquad (m\to\infty).
+\end{equation}
+\end{theorem}
+
+Thus the same pair of states exhibits exponential decay of one entropy difference and algebraic decay of the other. Equation~\eqref{eq:zeta} is an asymptotic for this family. The optimal von Neumann rate is open. A bound on occupation alone is weaker than the spectral bound in Theorem~\ref{th:rate}. Section~\ref{sec:energy} gives a separate conclusion under an energy assumption alone.
+
+\paragraph{Context.}
+The Gaussian marginal problem of Eisert, Tyc, Rudolph and Sanders \cite{marg} concerns compatibility of single-mode spectra with a global spectrum. Giedke and Kraus \cite{glu} characterize equivalence under local Gaussian unitaries using covariance data. Our question concerns the accuracy of predicting a cut entropy from many overlapping local spectra. We use the Gaussian normal-mode formulas \cite{review} and the log-determinant form of R\'enyi-2 entropy \cite{renyi}. Chebyshev expansions for log determinants have a substantial numerical literature, including \cite{cheb}.
+
+The signed ring in \cite{previous} already showed exact nonuniqueness for labelled subsystems. In that construction a swap of the two sites in one pair reverses the sign. Its single-ring gap also shrinks with length at fixed squeezing. Here a mixing of the second sites makes the cut recognizable from marginal spectra. This prevents the swap, permits a connected extensive example and gives a matching lower bound for a general approximation inequality.
+
+
+\section{A sign visible only around the ring}\label{sec:ring}
+\subsection{Gaussian formulas}
+For \(K=K^\top>0\) and \(G=K^{-1}\), take
+\[
+ \psi_K(x)=\left(\frac{\det K}{\pi^N}\right)^{1/4}
+   e^{-x^\top Kx/2},\qquad \Gamma=G\oplus K .
+\]
+The covariance \(\Gamma\) is twice the symmetrized covariance. The number expectation at site \(i\) is \((G_{ii}+K_{ii}-2)/4\). For a subset \(B\), take principal blocks \emph{after} inversion. The eigenvalues \(y_j\) of \(G_B K_B\) are the squared symplectic eigenvalues of the reduction. Its spectrum is the product of geometric laws with ratios \((\sqrt{y_j}-1)/(\sqrt{y_j}+1)\), and
+\begin{equation}\label{eq:thermal}
+ S_2(B)=\tfrac12\sum_j\log y_j,\qquad
+ \Soo(B)=\sum_j f(y_j),\qquad
+ f(y)=g\!\left(\frac{\sqrt y-1}{2}\right),
+\end{equation}
+where \(g(v)=(v+1)\log(v+1)-v\log v\) and \(0\log 0=0\). These formulas extend to general Gaussian states via their symplectic eigenvalues.
+
+Conversely the density spectrum determines these parameters for a known number of sites. Divide all positive eigenvalues by the largest. If nontrivial ratios occur, the largest normalized value below one is the largest active geometric ratio \(r\). Remove its factor by subtracting from the normalized multiset one copy of that multiset multiplied by \(r\). This cancels precisely the terms using the chosen mode at positive occupation. Multiplicities at every positive value are finite. Iterate and fill unused sites with vacuum modes. This also explains why equality of the finite lists of \(y_j\)'s is an exact spectral statement.
+
+\subsection{Two sites in each layer}
+Take \(m\) layers around a circle, with sites \(a_j,b_j\) in layer \(j\), \(0\le j<m\). Let \(S_s\) send \(e_j\) to \(e_{j+1}\), with \(e_{m-1}\) sent to \(s e_0\), where \(s=\pm1\). Choose \(\alpha,\beta>0\) with \(\alpha^2+\beta^2=1\). In layer coordinates define
+\[
+ u=(\alpha,\beta)^\top,\quad v=(\beta,-\alpha)^\top,\quad
+ P_s=S_s\otimes vu^\top+ S_s^\top\otimes uv^\top .
+\]
+The matrix \(P_s\) interchanges \(u\) in one layer with \(v\) in the next, up to the edge sign. Thus \(P_s=P_s^\top,\ P_s^2=I\), and \(P_s\) vanishes within each layer. For \(0<t<1\) put
+\begin{equation}\label{eq:prec}
+ K_s=I-tP_s,\qquad G_s=L(I+tP_s),\qquad L=(1-t^2)^{-1}.
+\end{equation}
+These are positive definite inverses. In particular, the eigenvalues of the full precision are \(1\pm t\). The construction stays uniformly away from a singular precision as the number of sites grows at fixed \(t\).
+
+\subsection{Connecting the rings}
+Take \(n\) copies, indexed by \(c\). At each layer mix the \(n\) second sites \(b_{j,c}\) with a real orthogonal matrix \(O_j\), leaving the \(a\)'s fixed. Act on both position and momentum. Explicitly, for original sites \(i,j\) let \(U_{a_j}=I_n,\ U_{b_j}=O_j\) and put
+\begin{equation}\label{eq:mix}
+ Q_s[(i,c),(j,c')]=P_s[i,j]\, (U_i U_j^\top)_{cc'} .
+\end{equation}
+This is orthogonal conjugation of the direct sum. Use \eqref{eq:prec} with \(Q_s\) in place of \(P_s\), and continue to denote the resulting matrices by \(K_s,G_s\). Each single-site occupation is \((L-1)/4\). For every \(B\),
+\begin{equation}\label{eq:compress}
+ (G_s)_B(K_s)_B=L\big(I-t^2(Q_s)_B^2\big).
+\end{equation}
+Since a compression of an orthogonal matrix has norm at most one, all squared modes belong to \([1,L]\).
+
+\begin{lemma}[Missing a layer]\label{lem:miss}
+If \(B\) misses even one layer, the two reductions on \(B\) are related by single-site parities. This holds for any choice of the orthogonal mixers.
+\end{lemma}
+\begin{proof}
+If the missing layer is \(j\), multiply every site in layers \(0,\ldots,j-1\) by \(-1\) in both quadratures. The resulting diagonal sign matrix changes the closing edge and can also change an edge incident to the omitted layer. On the remaining sites it conjugates both \(K_B\) and \(G_B\) to the opposite choices of \(s\). The layer signs commute with the mixing. This proves the assertion, including when the missing layer is zero.
+\end{proof}
+
+Let \(A\) consist of all the \(a\)-sites. Its two covariance blocks still consist of \(n\) separate copies. Write \(C_s=(S_s+S_s^\top)/2\), \(c=2t\alpha\beta\). On each copy the squared modes on \(A\) are the eigenvalues of
+\begin{equation}\label{eq:Y}
+                     Y_s=L(I-c^2 C_s^2).
+\end{equation}
+
+\section{The two entropy gaps}\label{sec:entropy}
+For \(0\le z<1\) put \(c_z=c\sqrt{L/(L-z)}\) and choose \(r_z\in(0,1)\) by \(c_z=2r_z/(1+r_z^2)\). Indeed \(c\le t\) implies \(c_z<1\). Write \(r=r_0\).
+
+\begin{lemma}[The determinant with a shift]\label{lem:shift}
+For even \(m\),
+\begin{align}
+ \det(Y_s-zI)&=(L-z)^m\,\frac{(1-s r_z^m)^4}{(1+r_z^2)^{2m}},\label{eq:det}\\
+ \frac12\log\frac{\det(Y_--zI)}{\det(Y_+-zI)}
+       &=2\log\frac{1+r_z^m}{1-r_z^m}.\label{eq:ratio}
+\end{align}
+\end{lemma}
+\begin{proof}
+The factor \(I-c_z C_s\) equals
+\((I-r_z S_s)(I-r_z S_s^\top)/(1+r_z^2)\).
+The signed shift has characteristic polynomial \(X^m-s\), so \(\det(I-r_z S_s)=1-s r_z^m\).
+Changing \(r_z\) to \(-r_z\) gives \(I+c_z C_s\) with the same determinant by evenness. Multiplication proves both formulas.
+\end{proof}
+
+The identity
+\begin{equation}\label{eq:int}
+         f(y)=1-\log 2+\tfrac12\int_0^1 \log(y-x^2)\,dx,\qquad y\ge1,
+\end{equation}
+follows by integrating \(\log(\sqrt y+x)+\log(\sqrt y-x)\) with primitive \(w\log w-w\) in each argument. At \(y=1\) the endpoint singularity is integrable and \(w\log w\to0\). Applying \eqref{eq:ratio} once at zero and once under the integral gives
+\begin{equation}\label{eq:master}
+ \boxed{\quad
+ \frac{\Delta S_2(A)}N=\frac{1}{m}\log\frac{1+r^m}{1-r^m},
+ \qquad
+ \frac{\Delta\Soo(A)}N=\frac{1}{m}\int_0^1
+                  \log\frac{1+r_{x^2}^m}{1-r_{x^2}^m}\,dx .\quad}
+\end{equation}
+The parameter \(r_z\) increases with \(z\), giving the inequality in \eqref{eq:main}.
+
+\subsection{A half that can be found without labels}
+For Theorem~\ref{th:main} take
+\[
+ \alpha=\tfrac35,\quad \beta=\tfrac45,\quad t=\tfrac56,\quad
+ L=\tfrac{36}{11},\quad c=\tfrac45,\quad r=\tfrac12,\qquad
+ O_j=\begin{cases}
+ I_n-2\mathbf1\mathbf1^\top/n & j\text{ even},\\
+ I_n & j\text{ odd}.
+ \end{cases}
+\]
+The even-layer matrix is an orthogonal reflection. Every \(a\)-ring is connected. Every \(b\)-site has a nonzero edge to an adjacent \(a\)-site in its own copy, and any even-layer \(b\)-site joins all the copies. The precision support is connected. A product across any nontrivial partition would have zero cross-covariances, so the pure state is entangled across every such partition.
+
+For two different sites, \eqref{eq:compress} gives
+\begin{equation}\label{eq:pair}
+              S_2(ij)=\log\big[L(1-t^2 Q_s[i,j]^2)\big].
+\end{equation}
+The singleton purity determines \(L\). In particular the pair spectra determine all the magnitudes \(|Q_s[i,j]|\). The \(a\)-to-\(a\) edges have magnitude \(12/25\). Edges between \(b\)-sites have strictly smaller magnitude since adjacent layers have opposite parities. Cross edges have magnitudes \(9/25\) or \(16/25\) times the absolute value of a mixer entry. For \(n\ge9\) none of \(0,1,2/n,1-2/n\) equals \(3/4\). Hence
+\[
+          A=\{i:\ \exists j\ne i,\ |Q_s[i,j]|=12/25\}.
+\]
+Any permutation preserving the pair data has to preserve this set. Its entropy differs by \eqref{eq:master}, while products of arbitrary single-site unitaries preserve all reduced spectra. Together with Lemma~\ref{lem:miss} and \((L-1)/4=25/44\), this proves Theorem~\ref{th:main}.
+
+
+\section{The sharp order under a spectral bound}\label{sec:rate}
+\subsection{Every small set contributes to a large-cut moment}
+\begin{lemma}\label{lem:power}
+If the reduced spectra agree on all sets of size at most \(k\), then, for any \(A\) and any integer \(p\ge0\) with \(2p\le k\),
+\[
+          \sum_j y_{-,j}(A)^p=\sum_j y_{+,j}(A)^p .
+\]
+\end{lemma}
+\begin{proof}
+The case \(p=0\) counts modes. For real wavefunctions the sum is the trace of \((G_A K_A)^p\). Each term in the expansion is a product along a closed walk with \(2p\) steps, alternating between \(G\) and \(K\). It visits at most \(2p\) sites. For any \(T\), the part with visited set exactly \(T\) is obtained by inclusion-exclusion from the traces on subsets of \(T\). These traces agree by hypothesis. Summing the equal parts over \(T\subseteq A\) proves the claim.
+
+For a general Gaussian covariance \(\Gamma\), let \(\Omega\) denote the direct sum of the one-site symplectic forms, in site order. The moment equals
+\((-1)^p\tr[(\Omega_A\Gamma_A)^{2p}]/2\), by the eigenvalue pairs \(\pm\mathrm i\sqrt{y_j}\). Since \(\Omega\) acts within sites, the same support count applies.
+\end{proof}
+
+\subsection{A polynomial estimate}
+For \(y\in[1,L]\) set
+\[
+             u=\frac{(1-q)^2y-1-q^2}{2q}=\cos\theta .
+\]
+The endpoints give \(u=-1,1\). Taking twice the real part of the series for \(\log(1+q e^{\mathrm i\theta})\) gives
+\[
+ \log y=-2\log(1-q)+2\sum_{j\ge1}(-1)^{j+1}
+              \frac{q^j}{j}T_j(u),\qquad T_j(\cos\theta)=\cos(j\theta).
+\]
+The terms of degree less than \(d\) form a polynomial in \(y\), whose summed values coincide by Lemma~\ref{lem:power}. The remainder has magnitude at most \(2q^d/[d(1-q)]\) at each mode. Using both lists of modes and the factor \(1/2\) in \(S_2\) gives
+\begin{equation}\label{eq:upper}
+        |\Delta S_2(A)|\le 2|A|\frac{q^d}{d(1-q)}.
+\end{equation}
+For \(|A|=N/2\) this proves the upper bound in \eqref{eq:rate}. It also gives a predictor from exact local spectra by summing the polynomial using the traces recovered above. Its error is at most half the right side. Computing all those local spectra can itself be costly.
+
+\subsection{Connected examples of bounded degree}
+Choose \(m=2d\), even \(n\ge4\), \(\alpha=\beta=1/\sqrt2\), and \(t=\sqrt{1-1/L}\). At even layers mix the \(b\)-sites in pairs of copies
+\[
+ (0,1),(2,3),\ldots,(n-2,n-1),
+\]
+and at odd layers use the pairs shifted by one modulo \(n\). Each pair receives the matrix \(2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\). Two pairs from opposite matchings intersect in at most one copy. Thus the nonzero magnitudes of the three edge types are
+\[
+ \begin{array}{c|ccc}
+    \text{type}&aa&ab&bb\\ \hline
+    |Q_s[i,j]| & 1/2 & 1/(2\sqrt2)&1/4 .
+ \end{array}
+\]
+Each \(a\)-site has two \(a\)-neighbors and four \(b\)-neighbors. Each \(b\)-site has four \(a\)-neighbors and eight \(b\)-neighbors. The two matchings together form a cycle on the copies. Their shared \(b\)-neighbors therefore connect all the \(a\)-rings, and every \(b\)-site meets an \(a\)-ring. The endpoints of the largest-magnitude edges are exactly \(A\), so \eqref{eq:pair} again protects this cut against relabelling.
+
+Here \(c=t\) and \(r=\sqrt q\). Equation~\eqref{eq:master} yields the middle lower bound in \eqref{eq:rate} exactly. The first inequality follows from \(\log((1+x)/(1-x))\ge2x\) on \([0,1)\), by differentiation. Every site has mean occupation \((L-1)/4\), and \eqref{eq:compress} verifies the ceiling on \emph{every} cut. This proves the two-sided rate.
+
+\paragraph{Hamiltonian interpretation.}
+In units with oscillator mass and \(\hbar\) equal to one, \(\psi_{K_s}\) is the unique ground state of
+\[
+     \tfrac12 p^\top p+\tfrac12 x^\top K_s^2x,\qquad
+     K_s^2=(1+t^2)I-2tQ_s .
+\]
+Diagonalizing the precision gives oscillator frequencies \(1-t\) and \(1+t\). For fixed \(L\) this is a pair of connected, uniformly gapped, bounded-degree harmonic networks. Their edges run between adjacent layers and at most a fixed number of copy positions apart on the periodic array. The cut through all \(a\)-sites crosses order \(N\) bonds, so the extensive difference entails no violation of a spatial area law.
+
+\subsection{Why the von Neumann gap decays more slowly}\label{sec:zeta}
+For the balanced mixers just used, write \(r_{x^2}=\exp[-a(x)]\). The relation \(c_{x^2}=1/\cosh a(x)\) becomes
+\[
+             a(x)=\arsinh\sqrt{\frac{1-x^2}{L-1}}.
+\]
+Put \(h(u)=\log\coth(u/2)\). The integral in \eqref{eq:master} is \(m^{-1}\int_0^1 h(ma(x))\,dx\) for the gap per site. The part \(x\le 1/2\) is exponentially small. On \(x\ge 1/2\), substitute \(u=ma(x)\), so that
+\[
+ x=\sqrt{1-(L-1)\sinh^2(u/m)},\qquad
+ m^2\left|\frac{dx}{du}\right|=
+ \frac{(L-1)m\sinh(u/m)\cosh(u/m)}{x}.
+\]
+For fixed \(u\) this converges to \((L-1)u\). Throughout the integration interval it is bounded by \(C_L u\) because \(u/m\le a(1/2)\) and \(x\ge1/2\). Extend the integrand by zero beyond \(ma(1/2)\). The positive series for \(h\) gives
+\[
+ \int_0^\infty u h(u)\,du
+ =2\sum_{\ell\ge1,\ \ell\ {\rm odd}}\frac1{\ell}
+            \int_0^\infty u e^{-\ell u}\,du
+ =2\sum_{\ell\ge1,\ \ell\ {\rm odd}}\ell^{-3}=\frac74\zeta(3).
+\]
+Dominated convergence proves \eqref{eq:zeta} and completes Theorem~\ref{th:rate}. The endpoint \(x=1\) is decisive. The R\'enyi-2 gap samples only \(x=0\), where \(a(x)>0\), whereas the von Neumann integral includes values of \(a(x)\) arbitrarily close to zero.
+
+
+\section{A gap after any relabelling}\label{sec:permutation}
+The spectral characterization of \(A\) already proves inequivalence. One might still hope to shrink every large discrepancy by moving some sites and accepting errors in the pair spectra. The sparse family rules this out, even if the comparison is restricted to half-system cuts.
+
+\begin{proposition}\label{prop:robust}
+In the bounded-degree family of Section~\ref{sec:rate}, let \(N\ge200\) and write
+\[
+ \delta=2\log\frac{1+r^m}{1-r^m},\qquad
+ H=\tfrac12\log L,\qquad
+ b=\log\frac{1-t^2/8}{1-t^2/4}>0 .
+\]
+Then
+\begin{equation}\label{eq:robust}
+ \min_\pi\ \max_{|B|=N/2}
+  |S_{2,-}(B)-S_{2,+}(\pi B)|
+ \ \ge\ n\delta\min\!\left\{\tfrac12,\frac{b}{1600 H}\right\},
+\end{equation}
+where \(\pi\) ranges over all permutations.
+\end{proposition}
+
+\begin{proof}
+Fix \(\pi\) and let \(w=|\pi A\setminus A|\). Adding or removing one site changes \(S_2\) by at most \(H\). Indeed the determinant inequality for positive definite block matrices gives subadditivity, and purity on the complementary cut gives the reverse inequality. Every singleton has entropy \(H\). If \(w\le n\delta/(4H)\), the discrepancy at \(A\) is at least \(n\delta-2wH\ge n\delta/2\).
+
+Otherwise take the union graph of the minus support and the plus support pulled back by \(\pi\). Its degree is at most 24. At least \(w\) original \(aa\)-edges map to pairs that are not both \(a\)-sites, because each displaced \(a\)-vertex has two \(aa\)-edges and each edge is counted at most twice. On each such pair the plus entropy exceeds the minus entropy by at least \(b\) by \eqref{eq:pair}.
+
+Select \(\ell=\max(1,\lfloor w/100\rfloor)\) of these edges with no endpoints shared or joined across different edges in the union graph. Greedy selection works since the closed neighborhoods of two endpoints contain at most 50 vertices, each incident to at most two candidate edges. Each step therefore discards at most 100 candidates. We have \(\ell\ge w/200\) and \(100\ell\le N/2\).
+
+Call the \(2\ell\) endpoints \(E\). Greedily choose \(2\ell\) more vertices \(F\), avoiding all closed neighborhoods of \(E\) and earlier choices. The closed neighborhoods of \(E\cup F\) cover at most \(100\ell\) vertices, leaving room for a common background \(B_0\) of size \(N/2-2\ell\) outside them. In both systems the restricted covariance has zero blocks between separated groups by \eqref{eq:prec}. Thus the signed discrepancies on \(B_0\cup E\) and \(B_0\cup F\) differ by at least \(\ell b\). The background cancels, and the fillers contribute equal singleton entropies. One balanced cut has absolute discrepancy at least \(wb/400>n\delta b/(1600H)\).
+\end{proof}
+
+\section{What energy alone rules out}\label{sec:energy}
+A fixed local energy does not directly bound the largest collective mode. A few exceptional modes can instead be removed from the approximation problem, at the cost of one polynomial degree per distinct exceptional value.
+
+\begin{theorem}\label{th:energy}
+Consider two Gaussian states on \(N\) sites with mean occupation at most \(E\) at each site and identical reduced spectra through \(k\) sites, where \(2\le k\le N\). Let \(A\) be a half-system, \(d=\lfloor k/2\rfloor+1\), and put
+\[
+             R=\frac{2(2E+1)N}{d},\qquad Q=\frac{R-1}{R+1}.
+\]
+Then
+\begin{equation}\label{eq:energyrate}
+  \frac{|\Delta S_2(A)|}{N}
+       \le \frac{4 Q^{d/2}}{d(1-Q)} .
+\end{equation}
+In particular, at fixed \(E\), if \(k/\sqrt N\to\infty\), both \(|\Delta S_2(A)|/N\) and \(|\Delta \Soo(A)|/N\) tend to zero uniformly over balanced cuts.
+\end{theorem}
+
+\begin{proof}
+For each reduction, \(2\sum_j\sqrt{y_j}\) is the trace norm of \(\Gamma_A^{1/2}\Omega_A\Gamma_A^{1/2}\), a skew-symmetric matrix with eigenvalues \(\pm\mathrm i\sqrt{y_j}\). The trace norm of a product is at most the product of the two Frobenius norms, giving \(2\sum_j\sqrt{y_j}\le\tr\Gamma_A\le 2(2E+1)|A|\). Displacements can only use part of the energy budget. Across the two lists there are thus at most \(d/2\) distinct values above \(R^2\). Call them \(\lambda_1,\ldots,\lambda_p\) and set \(h=d-p\).
+
+Let
+\[
+ W(y)=T_h\!\left(\frac{2y-1-R^2}{R^2-1}\right)
+                      \prod_{j=1}^p (y-\lambda_j).
+\]
+For \(s\ge0\), the expression
+\[
+        P_s(y)=\frac{1-W(y)/W(-s)}{y+s}
+\]
+is a polynomial of degree at most \(d-1\). Its sums agree by Lemma~\ref{lem:power}. It exactly interpolates \(1/(y+s)\) at the exceptions. At \(1\le y\le R^2\), each exceptional factor has ratio at most one in absolute value. From the hyperbolic cosine formula for \(T_h\) outside \([-1,1]\),
+\[
+  \left|\frac1{y+s}-P_s(y)\right|\le\frac{2Q_s^h}{1+s},
+  \qquad Q_s=\frac{\sqrt{R^2+s}-\sqrt{1+s}}{\sqrt{R^2+s}+\sqrt{1+s}} .
+\]
+Use \(\log y=\int_0^\infty((1+s)^{-1}-(y+s)^{-1})\,ds\) and cancel the polynomial sums pointwise. With \(v=Q_s\), one has
+\[
+ \frac{|\Delta S_2(A)|}{N}
+ \le \int_0^\infty \frac{Q_s^h}{1+s}\,ds
+ =\int_0^Q v^{h-1}\frac{1+v}{1-v}\,dv
+ \le\frac{2Q^h}{h(1-Q)} .
+\]
+Since \(h\ge d/2\), this proves \eqref{eq:energyrate}. Its right side tends to zero because \(d(1-Q)\to\infty\) under the stated scaling.
+
+For the von Neumann claim fix \(0<\epsilon<1\). For \(0\le x\le1-\epsilon\) replace \(y\) by \((y-x^2)/(1-x^2)\). All polynomial moments through degree \(d-1\) still match. The sum of square roots grows by at most \(1/\sqrt{1-(1-\epsilon)^2}\), so the same proof applies uniformly on this interval with \(R\) increased by this factor. On the remaining interval use
+\[
+       \log(1-x^2)\le\log(y-x^2)\le\log y\le2\sqrt y .
+\]
+The normalized contribution of that interval to the absolute difference is bounded by a constant depending only on \(E\) times \(\epsilon+\int_{1-\epsilon}^1|\log(1-x^2)|\,dx\). Now use \eqref{eq:int} and let \(\epsilon\downarrow0\).
+\end{proof}
+
+The fixed-\(k\) examples and Theorem~\ref{th:energy} leave a question. Can an extensive gap persist for \emph{any} cutoff \(k(N)\) tending to infinity under an occupation bound alone? The examples given here do not achieve that stronger property.
+
+
+\section{Verification and scope}\label{sec:verification}
+The supplement contains 27 Lean modules with a pinned Mathlib dependency. The main declarations below lie in \texttt{GaussianLoops.Tilt}. The finite lists in the code are multisets of squared symplectic eigenvalues, with multiplicities.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.38\linewidth}p{.58\linewidth}@{}}
+\toprule
+Lean declaration & Checked statement\\
+\midrule
+\texttt{hidden\_entropy}\newline\texttt{separation}, \texttt{fixes\_half} &
+The connected example for every \(k\ge2\) and \(n\ge9\), including positivity, energy, local mode equality, the permutation obstruction, and both linear bounds.\\[3pt]
+\texttt{gap}, \texttt{shifted\_gap} &
+The exact R\'enyi-2 difference and the uniform lower bound for the shifted determinant ratio in the tilted example.\\[3pt]
+\texttt{thermal\_integral}\newline\texttt{von\_integral}, \texttt{entanglement} &
+The thermal integral for \(y>1\), its spectral sum with strictly active modes and the resulting von Neumann gap.\\[3pt]
+\texttt{local\_powers}, \texttt{log\_tail}\newline\texttt{local\_to\_global} &
+Moment matching and the Chebyshev estimate \eqref{eq:upper} for real positive definite precisions.\\[3pt]
+\texttt{flat\_ceiling}, \texttt{lower\_rate} &
+The labelled, unmixed balanced ring with mode ceiling on every cut and entropy gap at least \(4q^d\) on \(4d\) sites, parameterized by \(r=\sqrt q\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proofs start from finite matrices, the occupation formula and the Gaussian spectral functions. The operator interpretation, the extraction of geometric ratios from a density spectrum and the passage from spectral obstruction to local-unitary inequivalence are analytic arguments in the paper. The connected tilted construction is formalized. The sparse connected realization of the lower rate, the extension to general phase-space covariances, the endpoint analysis and \(\zeta(3)\) asymptotic, Proposition~\ref{prop:robust} and Theorem~\ref{th:energy} are proved on paper. The original balanced ring and some supporting lemmas are included from \cite{previous}.
+
+All modules compiled with Lean 4.34.1 and passed kernel replay against their imports. The principal declarations report only propositional extensionality, classical choice and the quotient axiom. The accompanying reports specify the Mathlib revision and the declarations checked.
+
+\paragraph{Numerical check.}
+The independent script builds the real precision matrices directly, inverts them and diagonalizes the compressed products by Cholesky conjugation. It exhausts the nonempty subsets of size at most three for two choices of \(m=4\).
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & \(N\) & Subsets & Max.\ mode error & \(\Delta S_2(A)\) & \(\Delta\Soo(A)\)\\
+\midrule
+Tilted & 72 & 62,268 & \(1.07\cdot10^{-14}\) & 2.25294 & 3.89137\\
+Sparse, \(q=1/4\) & 32 & 5,488 & \(5.33\cdot10^{-15}\) & 1.00131 & 2.27951\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the sparse family with \(q=1/4\), the scaled difference \(m^3\Delta\Soo(A)/N\) at \(m=512\) is \(3.73986\), compared with the limit \(3.73973\). These are synthetic numerical checks.
+
+\paragraph{Status.}
+This manuscript is a research draft. Priority remains open. OpenAI Codex assisted with the mathematics, formalization, numerical checks and writing. The manuscript has not been peer reviewed.
+
+\begin{thebibliography}{9}\small
+\bibitem{marg} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders,
+Gaussian quantum marginal problem, \arxiv{quant-ph/0703225}.
+\bibitem{glu} G. Giedke and B. Kraus,
+Gaussian local unitary equivalence of \(n\)-mode Gaussian states and Gaussian transformations by local operations with classical communication, \arxiv{1311.0509}.
+\bibitem{review} C. Weedbrook et al.,
+Gaussian quantum information, \arxiv{1110.3234}.
+\bibitem{renyi} G. Adesso, D. Girolami and A. Serafini,
+Measuring Gaussian quantum information and correlations using the R\'enyi entropy of order 2, \arxiv{1203.5116}.
+\bibitem{cheb} I. Han, D. Malioutov and J. Shin,
+\href{https://proceedings.mlr.press/v37/hana15.html}{Large-scale log-determinant computation through stochastic Chebyshev expansions}, \emph{Proc. Mach. Learn. Res.} \textbf{37} (2015), 908--917.
+\bibitem{previous} A. R. Motavalli,
+\href{https://doi.org/10.5281/zenodo.25513828}{Recovering Gaussian entanglement from two-copy fluctuations}, Zenodo preprint (2026).
+\end{thebibliography}
+\end{document}
