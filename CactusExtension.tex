@@ -1,0 +1,73 @@
+\section{When a ring is extremal}\label{sec:cactus}
+The balanced rings above give an algebraic von Neumann gap. We now show that varying the edge weights of a simple ring cannot improve its entropy gap under a fixed spectral ceiling, and obtain an asymptotically exact rate for a broader class of cut graphs.
+
+\begin{samepage}
+\begin{lemma}[Weighted cycle inequality]\label{lem:cycle-opt}
+Let $C$ be the symmetric adjacency matrix of a simple cycle of length $m\ge3$ with positive weights $a_i$ on the edges $i,i+1$ (indices modulo $m$) and $\|C\|\le1$. Let $C^-$ be the same matrix with one edge reversed in sign, and let $U,U^-$ denote the analogous matrices with every absolute edge weight $1/2$. For $0<c<1$,
+\begin{equation}\label{eq:cycle-opt}
+ 1<\frac{\det(I-cC^-)}{\det(I-cC)}\le
+   \frac{\det(I-cU^-)}{\det(I-cU)}.
+\end{equation}
+Equality on the right holds exactly when every $a_i=1/2$. The upper bound also holds with a zero weight, in which case the sign can be removed by vertex parities.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Let $\lambda=\|C\|>0$. A positive Perron vector $d$ conjugates $C/\lambda$ by $\operatorname{diag}(d)$ to a stochastic matrix $P$ with probabilities $p_i$ forwards and $q_i=1-p_i$ backwards. Put $B=\prod_i(a_i/\lambda)$. Telescoping cancels the $d$ ratios, so
+\[
+ B=\prod_i p_i=\prod_i q_i=\sqrt{\prod_i p_i q_i}\le2^{-m}.
+\]
+For $0<z<1$ expand each row of $I-zP$ as
+\[
+ (1-z)e_i^\top + zp_i(e_i-e_{i+1})^\top
+                  + zq_i(e_i-e_{i-1})^\top.
+\]
+A selection of one term per row either contains a directed cycle, in which case its unweighted rows on that cycle sum to zero, or every path ends at a root, in which case ordering vertices by distance to their roots gives a triangular matrix with diagonal one. This is the parameterized matrix-forest expansion \cite{forest}; the row argument gives it directly for this case. Thus
+\begin{equation}\label{eq:forest}
+ \det(I-zP)=\sum_F (1-z)^{r(F)}z^{m-r(F)}\prod_{i\to j\in F}P_{ij},
+\end{equation}
+where $F$ runs over the oriented rooted forests of the cycle and $r(F)$ denotes their number of roots. Group the forests into rotation orbits. In the $m$ rotations of one forest (allowing repetitions), every forward edge visits each $p_i$ once, and every backward edge visits each $q_i$ once. The geometric mean of the rotation products divided by $B$ is therefore $B^{-r(F)/m}\ge2^{r(F)}$. The arithmetic mean is at least this large, while it equals $2^{r(F)}$ for uniform transition probabilities. The repetitions have a common multiplicity on each orbit, so summing gives
+\begin{equation}\label{eq:forest-opt}
+ \frac{\det(I-zP)}B\ge\frac{\det(I-zU)}{2^{-m}}.
+\end{equation}
+If any $p_i\ne1/2$, the all-root contribution gives strict inequality.
+
+In the ordinary determinant expansion only the two full cycle orientations detect the changed sign; all other permutations use fixed points and transpositions only. Their contributions change from $-c^m\prod_i a_i$ to $+c^m\prod_i a_i$, giving a determinant increase of $4c^m\prod_i a_i$. Taking $z=c\lambda$ in \eqref{eq:forest-opt} gives \eqref{eq:cycle-opt} with uniform ratio at $z$ on the right. This ratio is $[(1+r^m)/(1-r^m)]^2$ for $z=2r/(1+r^2)$, by the signed shift factorization from Lemma~\ref{lem:shift}, and is strictly increasing in $z$. Since $z\le c$, equality requires $\lambda=1$ and all $p_i=q_i=1/2$. Symmetry of $C$ then forces equal adjacent entries of $d$, hence $a_i=1/2$ for all $i$.
+\end{proof}
+
+\subsection{A sharp rate on cactus cut graphs}
+A cactus is a graph whose simple cycles share at most one vertex. Consider the flat involution family of \eqref{eq:prec}, with a general real symmetric involution $Q_s$ of zero diagonal in place of the particular ring. Suppose two such states have equal reduced spectra through $k$ sites. Equations \eqref{eq:compress} and \eqref{eq:pair} determine $L$ and the magnitudes $|Q_s[i,j]|$. On the specified balanced cut $A$ suppose the common absolute adjacency $|Q_{s,A}|$ has bipartite cactus support and operator norm at most one. This last assumption is on the entrywise absolute matrix, not merely on the two signed compressions. Disconnected cut graphs are allowed, and the full states need not be disconnected.
+
+For $m_0=2(\lfloor k/2\rfloor+1)$, let
+\[
+ \begin{split}
+ H_L(m)&=\int_0^1 \log\coth\left(\frac m2\arsinh\sqrt{\frac{1-x^2}{L-1}}\right)\,dx,\\
+ J_L(m)&=\log\frac{1+q^{m/2}}{1-q^{m/2}},\qquad q=\frac{\sqrt L-1}{\sqrt L+1} .
+ \end{split}
+\]
+\begin{theorem}[Sharp cactus rate]\label{th:cactus}
+Fix $k\ge2$ and $L>1$. Under the preceding flat-involution, bipartite cactus and absolute-norm assumptions, let $R_k^{\rm cat}(L)$ and $V_k^{\rm cat}(L)$ be the suprema of the normalized absolute R\'enyi-2 and von Neumann gaps over all balanced cuts. Then
+\begin{equation}\label{eq:cactus-rate}
+\boxed{\begin{aligned}
+ \frac{J_L(m_0)}{m_0}&\le R_k^{\rm cat}(L)\le\frac{J_L(m_0)}{m_0-1},\\
+ \frac{H_L(m_0)}{m_0}&\le V_k^{\rm cat}(L)\le\frac{H_L(m_0)}{m_0-1}.
+\end{aligned}}
+\end{equation}
+In particular $V_k^{\rm cat}(L)\sim\frac{7}{4}\zeta(3)(L-1)m_0^{-3}$ as $k\to\infty$ at fixed $L$, and $R_k^{\rm cat}(L)\sim2q^{m_0/2}/m_0$. The leading constants in this class are exact.
+\end{theorem}
+\begin{proof}
+A cycle of the cactus is induced. On its vertex set, the sign of its product is determined by its symplectic mode list: the bipartite adjacency has opposite eigenvalue pairs, so that its squared spectrum determines its characteristic polynomial, and the two signs give distinct determinants by Lemma~\ref{lem:cycle-opt}. Thus every differing cycle has even length $m\ge m_0$. The cycles have disjoint edges; flipping one edge per differing cycle makes all cycle signs match, and then a vertex gauge matches all edges (choose a root in each component and define signs by path products). We estimate the contribution of one flip at a time. All intermediate signed cut matrices are contractions by domination by the common absolute matrix; no assertion about their extension to global Gaussian states is needed.
+
+Fix a cycle $C_m$, remove its vertices and ignore unrelated connected components. Each remaining component attaches to at most one vertex of $C_m$; otherwise a path outside $C_m$ would create another cycle sharing an edge with $C_m$. If the current signed outside adjacency is $D_s$ and the cross block is $B_s$, then the determinant of $I-cQ_{s,A}$, for $0<c<1$, factors into the outside determinant times
+\[
+ \det(E_s(c)-cC_{m,s}),\quad
+ E_s(c)=I-c^2 B_s(I-cD_s)^{-1}B_s^\top.
+\]
+Here $E_s(c)$ is diagonal and remains fixed in the flip. The proper principal outside block of the connected absolute graph has spectral radius strictly less than one by Perron positivity; this is also true for any signing. Neumann series show $E_s(c)\ge E_+(1)$ entrywise on the diagonal, where $+$ denotes the absolute graph. The Schur complement of the absolute contraction gives $E_+(1)-|C_m|\ge0$. Each diagonal of $E_+(1)$ is positive, since a zero diagonal in this positive semidefinite matrix would force the entire row zero, contradicting a cycle edge. Thus the effective absolute cycle $E_s(c)^{-1/2}|C_m|E_s(c)^{-1/2}$ is a contraction: the positive semidefinite Schur inequality bounds its largest eigenvalue by one, and entrywise nonnegativity makes that eigenvalue its spectral radius. Cancelling its diagonal factors, Lemma~\ref{lem:cycle-opt} bounds the logarithmic determinant contrast by the uniform-cycle value at $c$. If the outside is empty the same argument uses $E_s=I$.
+
+The cut is bipartite, so $\det(I-c^2Q_{s,A}^2)=\det(I-cQ_{s,A})^2$. For $0\le x<1$ choose $c=t\sqrt{L/(L-x^2)}$; the factor $L-x^2$ cancels from the ratio of shifted squared-mode determinants. The bound for the single-cycle change of one half of the logarithm of this determinant is therefore $2\log\coth(ma(x)/2)$ with $a(x)=\arsinh\sqrt{(1-x^2)/(L-1)}$. The thermal integral \eqref{eq:int} and its evaluation at zero bound the von Neumann and R\'enyi-2 changes by $2H_L(m)$ and $2J_L(m)$ respectively. Both are decreasing in $m$. The endpoint $x=1$ has measure zero and the uniform bound is integrable there by the estimate in Section~\ref{sec:zeta}.
+
+A cactus on $|A|$ vertices has $\sum_C(m_C-1)\le |A|$, as deleting one edge per cycle produces a forest. The number of differing cycles is at most $|A|/(m_0-1)$, proving the upper bounds in \eqref{eq:cactus-rate}. The construction in Section~\ref{sec:rate} realizes disjoint uniform $m_0$-cycles on its cut and supplies the lower bounds; the full states are connected and bounded-degree. The ratio of the two bounds is $m_0/(m_0-1)\to1$, and \eqref{eq:zeta} gives the claimed asymptotic constant.
+\end{proof}
+
+\paragraph{Scope beyond cactus cuts.}
+The unrestricted spectral-ceiling problem has already been advanced in the subsequent preprint \cite{growing}. There the folded-cube examples give gaps of order $k^{-5/2}$, exceeding the ring exponent, while moment matching gives a general $O_L(k^{-2})$ bound. Thus Theorem~\ref{th:cactus} gives an asymptotically exact result for the bipartite absolute-contraction cactus subclass, not the unrestricted problem. The same subsequent paper proves a sharp $\Theta_L(k^{-2})$ limitation for the relaxed problem of matching power sums alone, using finite Fej\'er-weighted measures. The unrestricted Gaussian exponent remains open; the two papers address distinct graph structures.

@@ -1,5 +1,5 @@
 name = "hidden_entanglement"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["HiddenEntanglement"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "HiddenEntanglement"
-roots = ["Links", "Marginals", "Extremes", "ShiftCycle", "CycleFactor", "RingEntropy", "Skew", "TiltGap", "Repeat", "Blind", "Network", "Mix", "Spectra", "Marker", "Connected", "Result", "Thermal", "SpectralIntegral", "Shifted", "VonGap", "WalkMoments", "LogTail", "EntropyBound", "Balanced", "Ceiling", "Sharpness", "HiddenEntanglement"]
+roots = ["Links", "Marginals", "Extremes", "ShiftCycle", "CycleFactor", "RingEntropy", "Skew", "TiltGap", "Repeat", "Blind", "Network", "Mix", "Spectra", "Marker", "Connected", "Result", "Thermal", "SpectralIntegral", "Shifted", "VonGap", "WalkMoments", "LogTail", "EntropyBound", "Balanced", "Ceiling", "Sharpness", "HiddenEntanglement", "CactusOrbit", "CactusAMGM", "CactusDetExpansion", "CactusAcyclic", "CactusForestDet", "CactusRotationInvariance", "CactusDetMin"]

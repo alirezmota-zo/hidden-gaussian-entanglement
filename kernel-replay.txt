@@ -1,28 +1,35 @@
-Replaying Links
-Replaying Marginals
-Replaying Extremes
-Replaying ShiftCycle
-Replaying CycleFactor
-Replaying RingEntropy
-Replaying Skew
-Replaying TiltGap
-Replaying Repeat
-Replaying Blind
-Replaying Network
-Replaying Mix
-Replaying Spectra
-Replaying Marker
-Replaying Connected
-Replaying Result
-Replaying Thermal
-Replaying SpectralIntegral
-Replaying Shifted
-Replaying VonGap
-Replaying WalkMoments
-Replaying LogTail
-Replaying EntropyBound
-Replaying Balanced
-Replaying Ceiling
-Replaying Sharpness
-Replaying HiddenEntanglement
-All 27 modules passed LeanChecker.replayFromImports.
+Fresh source closure: 34/34 strict compilation and native LeanChecker replays verified.
+PASS Balanced: replaying Balanced
+PASS Blind: replaying Blind
+PASS CactusAMGM: replaying CactusAMGM
+PASS CactusAcyclic: replaying CactusAcyclic
+PASS CactusDetExpansion: replaying CactusDetExpansion
+PASS CactusDetMin: replaying CactusDetMin
+PASS CactusForestDet: replaying CactusForestDet
+PASS CactusOrbit: replaying CactusOrbit
+PASS CactusRotationInvariance: replaying CactusRotationInvariance
+PASS Ceiling: replaying Ceiling
+PASS Connected: replaying Connected
+PASS CycleFactor: replaying CycleFactor
+PASS EntropyBound: replaying EntropyBound
+PASS Extremes: replaying Extremes
+PASS HiddenEntanglement: replaying HiddenEntanglement
+PASS Links: replaying Links
+PASS LogTail: replaying LogTail
+PASS Marginals: replaying Marginals
+PASS Marker: replaying Marker
+PASS Mix: replaying Mix
+PASS Network: replaying Network
+PASS Repeat: replaying Repeat
+PASS Result: replaying Result
+PASS RingEntropy: replaying RingEntropy
+PASS Sharpness: replaying Sharpness
+PASS ShiftCycle: replaying ShiftCycle
+PASS Shifted: replaying Shifted
+PASS Skew: replaying Skew
+PASS Spectra: replaying Spectra
+PASS SpectralIntegral: replaying SpectralIntegral
+PASS Thermal: replaying Thermal
+PASS TiltGap: replaying TiltGap
+PASS VonGap: replaying VonGap
+PASS WalkMoments: replaying WalkMoments

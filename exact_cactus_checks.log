@@ -1,0 +1,3 @@
+weighted stochastic cycle exact cases: 300
+weighted cactus one-flip exact cases: 1440
+PASS all exact rational tests; proof is separate.

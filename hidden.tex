@@ -26,14 +26,14 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, entanglement, margi
 \raggedbottom
 \title{How much Gaussian entanglement\\can local spectra miss?}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\date{24 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 For every fixed \(k\), we construct two connected pure Gaussian systems with the same reduced spectrum on every set of at most \(k\) oscillators. The mean occupation is \(25/44\) at every site. The one- and two-site spectra identify a particular half of the system, yet the entropy of that very half differs by an amount proportional to the system size. No permutation followed by single-site unitaries identifies the states.
 
-We also determine, up to constants, how the largest possible hidden R\'enyi-2 entropy per site decays with \(k\) under a uniform bound on the symplectic eigenvalues. The matching examples are signed rings coupled by local interferometers. In the same examples the von Neumann entropy gap per site decays only as \(k^{-3}\), with an explicit coefficient involving \(\zeta(3)\). Lean verifies the main connected construction, both entropy separations and the matrix bounds underlying the R\'enyi-2 rate.
+We also determine, up to constants, how the largest possible hidden R\'enyi-2 entropy per site decays with \(k\) under a uniform bound on the symplectic eigenvalues. The matching examples are signed rings coupled by local interferometers. In the same examples the von Neumann entropy gap per site decays only as \(k^{-3}\), with an explicit coefficient involving \(\zeta(3)\). We prove weighted-cycle determinant extremality and sharp leading constants for both entropy gaps when the absolute cut adjacency is a bipartite cactus contraction. The subsequent preprint on bounded energy establishes a general von Neumann bound of order $k^{-2}$ and a folded-cube lower bound of order $k^{-5/2}$. Lean verifies the main connected construction and the new normalized stochastic-cycle determinant inequality.
 \end{abstract}
 
 \noindent\textbf{Keywords} \quad Gaussian entanglement, quantum marginal problem, local spectra, moment matching, signed cycles, Chebyshev approximation.\\
@@ -75,10 +75,10 @@ The middle lower bound is realized for arbitrarily large connected systems of ma
 \end{equation}
 \end{theorem}
 
-Thus the same pair of states exhibits exponential decay of one entropy difference and algebraic decay of the other. Equation~\eqref{eq:zeta} is an asymptotic for this family. The optimal von Neumann rate is open. A bound on occupation alone is weaker than the spectral bound in Theorem~\ref{th:rate}. Section~\ref{sec:energy} gives a separate conclusion under an energy assumption alone.
+Thus the same pair of states exhibits exponential decay of one entropy difference and algebraic decay of the other. Equation~\eqref{eq:zeta} is an asymptotic for this family. The subsequent preprint \cite{growing} gives unrestricted bounds of order $k^{-2}$ and $k^{-5/2}$; the optimal unrestricted exponent remains open. Section~\ref{sec:cactus} proves the exact leading constant for a specified cactus class. A bound on occupation alone is weaker than the spectral bound in Theorem~\ref{th:rate}. Section~\ref{sec:energy} gives a separate conclusion under an energy assumption alone.
 
 \paragraph{Context.}
-The Gaussian marginal problem of Eisert, Tyc, Rudolph and Sanders \cite{marg} concerns compatibility of single-mode spectra with a global spectrum. Giedke and Kraus \cite{glu} characterize equivalence under local Gaussian unitaries using covariance data. Our question concerns the accuracy of predicting a cut entropy from many overlapping local spectra. We use the Gaussian normal-mode formulas \cite{review} and the log-determinant form of R\'enyi-2 entropy \cite{renyi}. Chebyshev expansions for log determinants have a substantial numerical literature, including \cite{cheb}.
+The Gaussian marginal problem of Eisert, Tyc, Rudolph and Sanders \cite{marg} concerns compatibility of single-mode spectra with a global spectrum. Giedke and Kraus \cite{glu} characterize equivalence under local Gaussian unitaries using covariance data. Our question concerns the accuracy of predicting a cut entropy from many overlapping local spectra. We use the Gaussian normal-mode formulas \cite{review} and the log-determinant form of R\'enyi-2 entropy \cite{renyi}. Chebyshev expansions for log determinants have a substantial numerical literature, including \cite{cheb}; matrix entropy approximation using integral and polynomial techniques is studied in \cite{entropyapprox}.
 
 The signed ring in \cite{previous} already showed exact nonuniqueness for labelled subsystems. In that construction a swap of the two sites in one pair reverses the sign. Its single-ring gap also shrinks with length at fixed squeezing. Here a mixing of the second sites makes the cut recognizable from marginal spectra. This prevents the swap, permits a connected extensive example and gives a matching lower bound for a general approximation inequality.
 
@@ -127,7 +127,7 @@ Since a compression of an orthogonal matrix has norm at most one, all squared mo
 If \(B\) misses even one layer, the two reductions on \(B\) are related by single-site parities. This holds for any choice of the orthogonal mixers.
 \end{lemma}
 \begin{proof}
-If the missing layer is \(j\), multiply every site in layers \(0,\ldots,j-1\) by \(-1\) in both quadratures. The resulting diagonal sign matrix changes the closing edge and can also change an edge incident to the omitted layer. On the remaining sites it conjugates both \(K_B\) and \(G_B\) to the opposite choices of \(s\). The layer signs commute with the mixing. This proves the assertion, including when the missing layer is zero.
+If the missing layer is $j$, multiply every site in layers $0,\ldots,j-1$ by $-1$ in both quadratures. For $0<j<m-1$ this reverses the closing edge and the edge between $j-1$ and $j$; the latter is absent on $B$. For $j=0$ or $j=m-1$ the closing edge itself is absent, and the two restrictions already agree (the proposed signs on occupied layers are common). The layer signs commute with the mixing. Thus on $B$ both $K_B$ and $G_B$ are conjugated to the opposite choices of $s$.
 \end{proof}
 
 Let \(A\) consist of all the \(a\)-sites. Its two covariance blocks still consist of \(n\) separate copies. Write \(C_s=(S_s+S_s^\top)/2\), \(c=2t\alpha\beta\). On each copy the squared modes on \(A\) are the eigenvalues of
@@ -266,6 +266,8 @@ For fixed \(u\) this converges to \((L-1)u\). Throughout the integration interva
 Dominated convergence proves \eqref{eq:zeta} and completes Theorem~\ref{th:rate}. The endpoint \(x=1\) is decisive. The R\'enyi-2 gap samples only \(x=0\), where \(a(x)>0\), whereas the von Neumann integral includes values of \(a(x)\) arbitrarily close to zero.
 
 
+\input{CactusExtension}
+
 \section{A gap after any relabelling}\label{sec:permutation}
 The spectral characterization of \(A\) already proves inequivalence. One might still hope to shrink every large discrepancy by moving some sites and accepting errors in the pair spectra. The sparse family rules this out, even if the comparison is restricted to half-system cuts.
 
@@ -344,11 +346,10 @@ For the von Neumann claim fix \(0<\epsilon<1\). For \(0\le x\le1-\epsilon\) repl
 The normalized contribution of that interval to the absolute difference is bounded by a constant depending only on \(E\) times \(\epsilon+\int_{1-\epsilon}^1|\log(1-x^2)|\,dx\). Now use \eqref{eq:int} and let \(\epsilon\downarrow0\).
 \end{proof}
 
-The fixed-\(k\) examples and Theorem~\ref{th:energy} leave a question. Can an extensive gap persist for \emph{any} cutoff \(k(N)\) tending to infinity under an occupation bound alone? The examples given here do not achieve that stronger property.
-
+The fixed-\(k\) examples and Theorem~\ref{th:energy} originally left open whether an extensive gap can persist for cutoff $k(N)\to\infty$ under an occupation bound alone. This question was subsequently answered affirmatively in \cite{growing}: at each positive occupation ceiling its connected examples give a fixed positive normalized entropy gap along a sequence with $k$ growing on the order of $\sqrt{\log\log N}$. The present upper theorem still limits the possible cutoff growth; the subsequent construction does not attain its $\sqrt N$ threshold. No new energy-only lower result is claimed in this revision.
 
 \section{Verification and scope}\label{sec:verification}
-The supplement contains 27 Lean modules with a pinned Mathlib dependency. The main declarations below lie in \texttt{GaussianLoops.Tilt}. The finite lists in the code are multisets of squared symplectic eigenvalues, with multiplicities.
+The supplement contains the original 27 and seven additive Lean modules with a pinned Mathlib dependency. The main declarations below lie in \texttt{GaussianLoops.Tilt}. The finite lists in the code are multisets of squared symplectic eigenvalues, with multiplicities.
 
 \begin{center}\small
 \begin{tabular}{@{}p{.38\linewidth}p{.58\linewidth}@{}}
@@ -371,6 +372,8 @@ The labelled, unmixed balanced ring with mode ceiling on every cut and entropy g
 
 The proofs start from finite matrices, the occupation formula and the Gaussian spectral functions. The operator interpretation, the extraction of geometric ratios from a density spectrum and the passage from spectral obstruction to local-unitary inequivalence are analytic arguments in the paper. The connected tilted construction is formalized. The sparse connected realization of the lower rate, the extension to general phase-space covariances, the endpoint analysis and \(\zeta(3)\) asymptotic, Proposition~\ref{prop:robust} and Theorem~\ref{th:energy} are proved on paper. The original balanced ring and some supporting lemmas are included from \cite{previous}.
 
+The additional namespace \texttt{HiddenCactus} verifies the actual rooted-forest determinant expansion (\texttt{actual\_pattern\_expansion}); its determinant classifier by acyclic rank and the nonterminating-indicator kernel (\texttt{actual\_acyclic\_det}, \texttt{actual\_forest\_det}); rotation invariance, the exact cyclic product identity and normalized orbit AM--GM (\texttt{product\_rotation}, \texttt{normalized\_forest\_average}); and the actual normalized stochastic-cycle determinant minimization \eqref{eq:forest-opt} (\texttt{actual\_normalized\_det\_min}). It assumes $p_i,q_i\ge0$, $p_i+q_i=1$, equal positive forward/backward products, and $z\in[0,1]$, on an arbitrary finite additive commutative group with any shift $e$, for the matrix with forward transitions $p_i$ to $i+e$ and backward transitions $q_i$ to $i-e$ (summed if destinations coincide). Taking a cyclic group with generating $e$ gives the simple cycle used here; the formal normalized inequality itself does not require this restriction. Perron similarity, the signed Hamilton-cycle determinant contrast, strict equality, Schur complement assembly, the cactus rate and its comparison with subsequent work remain written arguments. No claim is made that the quantum or analytic theorem is end-to-end mechanized.
+
 All modules compiled with Lean 4.34.1 and passed kernel replay against their imports. The principal declarations report only propositional extensionality, classical choice and the quotient axiom. The accompanying reports specify the Mathlib revision and the declarations checked.
 
 \paragraph{Numerical check.}
@@ -385,12 +388,13 @@ Sparse, \(q=1/4\) & 32 & 5,488 & \(5.33\cdot10^{-15}\) & 1.00131 & 2.27951\\
 \bottomrule
 \end{tabular}
 \end{center}
-For the sparse family with \(q=1/4\), the scaled difference \(m^3\Delta\Soo(A)/N\) at \(m=512\) is \(3.73986\), compared with the limit \(3.73973\). These are synthetic numerical checks.
+For the sparse family with \(q=1/4\), the scaled difference \(m^3\Delta\Soo(A)/N\) at \(m=512\) is \(3.73986\), compared with the limit \(3.73973\). These are synthetic numerical checks. An independent Fraction-arithmetic script additionally checked 300 rational stochastic-cycle cases (five sizes, 15 weight assignments each and four $z$ values) and 1,440 one-flip determinant contrasts on a weighted 16-site cactus with three cycles and extra branches. Every exact inequality passed. These finite tests do not replace the general proof.
 
 \paragraph{Status.}
-This manuscript is a research draft. Priority remains open. OpenAI Codex assisted with the mathematics, formalization, numerical checks and writing. The manuscript has not been peer reviewed.
+This manuscript is a research draft. The classical signed-graph principal-minor reconstruction uses chordless cycle products \cite{es,loewy,rkt,dpp,brunel}; the rooted-forest determinant expansion is classical \cite{forest}; the normalized rotation-orbit AM--GM comparison and the entropy extremal rate are the present contribution in the specified Gaussian class, not that reconstruction principle. Targeted literature searches located no identical weighted-cycle normalized determinant or Gaussian cactus rate theorem, but do not establish historical priority. The general spectral-ceiling and energy-only progress of the subsequent preprint \cite{growing} is distinct from this cactus result. The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computations, literature review and drafting; Google Gemini assisted with mathematical critique and refinement. The manuscript has not been peer reviewed.
 
-\begin{thebibliography}{9}\small
+\newpage
+\begin{thebibliography}{14}\small
 \bibitem{marg} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders,
 Gaussian quantum marginal problem, \arxiv{quant-ph/0703225}.
 \bibitem{glu} G. Giedke and B. Kraus,
@@ -402,6 +406,14 @@ Measuring Gaussian quantum information and correlations using the R\'enyi entrop
 \bibitem{cheb} I. Han, D. Malioutov and J. Shin,
 \href{https://proceedings.mlr.press/v37/hana15.html}{Large-scale log-determinant computation through stochastic Chebyshev expansions}, \emph{Proc. Mach. Learn. Res.} \textbf{37} (2015), 908--917.
 \bibitem{previous} A. R. Motavalli,
-\href{https://doi.org/10.5281/zenodo.25513828}{Recovering Gaussian entanglement from two-copy fluctuations}, Zenodo preprint (2026).
+\href{https://github.com/alirezmota-zo/gaussian-two-copy}{Recovering Gaussian entanglement from two-copy fluctuations}, preprint (2026).
+\bibitem{dpp} J. Urschel, V.-E. Brunel, A. Moitra and P. Rigollet, \href{https://proceedings.mlr.press/v70/urschel17a.html}{Learning determinantal point processes with moments and cycles}, ICML, PMLR \textbf{70} (2017), 3511--3520.
+\bibitem{es} G. M. Engel and H. Schneider, \href{https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs062.pdf}{Matrices diagonally similar to a symmetric matrix}, \emph{Linear Algebra Appl.} \textbf{29} (1980), 131--138.
+\bibitem{entropyapprox} M. Benzi, M. Rinelli and I. Simunec, \href{https://doi.org/10.1007/s00211-023-01368-6}{Computation of the von Neumann entropy of large matrices via trace estimators and rational Krylov methods}, \emph{Numer. Math.} \textbf{155} (2023), 377--414.
+\bibitem{forest} P. Chebotarev and R. Agaev, \href{https://doi.org/10.1016/S0024-3795(02)00388-9}{Forest matrices around the Laplacian matrix}, \emph{Linear Algebra Appl.} \textbf{356} (2002), 253--274.
+\bibitem{loewy} R. Loewy, \href{https://doi.org/10.1016/0024-3795(86)90015-7}{Principal minors and diagonal similarity of matrices}, \emph{Linear Algebra Appl.} \textbf{78} (1986), 23--64.
+\bibitem{rkt} J. Rising, A. Kulesza and B. Taskar, \href{https://doi.org/10.1016/j.laa.2014.04.019}{An efficient algorithm for the symmetric principal minor assignment problem}, \emph{Linear Algebra Appl.} \textbf{473} (2015), 126--144.
+\bibitem{brunel} V.-E. Brunel, \href{https://proceedings.neurips.cc/paper_files/paper/2018/hash/e1228be46de6a0234ac22ded31417bc7-Abstract.html}{Learning signed determinantal point processes through the principal minor assignment problem}, NeurIPS (2018).
+\bibitem{growing} A. R. Motavalli, \href{https://github.com/alirezmota-zo/bounded-energy-gaussian-entanglement}{Bounded energy does not make local spectra sufficient}, preprint (2026).
 \end{thebibliography}
 \end{document}

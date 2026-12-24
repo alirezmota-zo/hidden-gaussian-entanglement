@@ -1,93 +1,178 @@
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
-Using a fresh output directory with prebuilt Mathlib and dependencies.
-Checking Links.lean
-Checking Marginals.lean
-'GaussianLoops.excess_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.interaction_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.singleton_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.observed_eq_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.observed_injective_data' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Extremes.lean
-'GaussianLoops.spectral_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.spectral_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.modes_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.entropy₂_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.entropy₂_active_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking ShiftCycle.lean
-'GaussianLoops.shiftCycle_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.shiftCycle_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking CycleFactor.lean
+source modules 34 worker cap 6 one Lean thread each
+PASS CycleFactor 47defb2bae3992fc2bf97eb7c6c3689c8b0ea22b343e8b997125751b10ed2042
+PASS Links fc8bcc56fb8de25ebf342c76c7dfd123b53ebd972136f0e225a9efc0f8eb5da9
+PASS LogTail 4b73d851d5b326bec53ce97d818f4b5a5743047378fe6db5b5e26d2e0303e19f
+PASS CactusOrbit 60c429530165fd99500a43d009f10457d9aacd0fca09c79c7d386b1e50c9beda
+PASS Marginals 1a5e9c759e85df16ac6de0b9312ec5785298dc4608cdf929ece623ab9e35e7c5
+PASS CactusAMGM e382fdf8f2fbce178d36a32c43851e1d58b733cc65be404f47713cd000e019ef
+PASS ShiftCycle 74d394edf067d4663365fd142a121a9a3a32f8f9b044250e379eb5b671900941
+PASS Extremes 772133fe0aa9966793513c5418c05a76737416e4c3f100a2f04a64a5725609f8
+PASS CactusDetExpansion 69dd4f2700e787dc48445c4a007fc21a3e14338707c879d9cbdd01652166a624
+PASS CactusAcyclic dcccdee52b6eea6c0bd54fb1434008bdf917afc276018f2ed2596713550cf91c
+PASS RingEntropy d1ca64a175aa70a9c140aa5591cd5b7248edcf8552c2a1fffce125015c87c932
+PASS CactusForestDet cbff38625de5ebc2605f4b2027645a18a797d61a96037d3af544109bcab04c98
+PASS Skew 8c67cfc573987b518ace30518e1f484848f3e1e77ae7ed9002fcf0a1c28d0736
+PASS Repeat d0842f06ad74085039aa12d3735d6c6311a9ccb7783d3901db5898448f8efca0
+PASS Blind 56e861ad706269d156d38a55ed6a64fd16959449ae698a94f096e4819bc74dfd
+PASS Ceiling cdb01e831186c084d2d317e4e93a864c0351d99fed0b3e8c270a20f630c97cf3
+PASS CactusRotationInvariance 3ed005b9398a2fc2b8b8268a77d62c8d11f3e4139450ae64f9c9ef2ce42a41bd
+PASS TiltGap 1b19e47f3c04aee58cd81a17fc2d72511ef8f6998d942e0ff5c0be6c900285dc
+PASS Network c47e7a37bbb75b6e5d211a9caefa5b1191faef93e750916fc5304af0202a00e0
+PASS CactusDetMin 004afe51a432db0089428cd7d624bc537812b45fa4803e35f63de9be6c089408
+PASS Spectra 49c94193a252c07baded7ea1c5d1df250295960b97c2d356c59de7a2e7a1f154
+PASS Mix 8e1c7c8ac3f2e7ea6b6a75ef2719de3e42f9e85ed1df1da29de366f84d5640ca
+PASS Connected 86f253c5e81579072cd6f788151b0cb4a59e4333b2e0a700396e8c51097457f8
+PASS Shifted a45ef6a5290a57abec35d86e0d31345c54a23fb8b1496cd5b48d67545579d390
+PASS Marker dead2cafc3863ccf2d561ea24c31c65161df66294c072547ddafd5e14b1b6e8a
+PASS Thermal bb0b31cbcbd97e4f9c9ce48fb65e2bd226e46ba9f6e6fce6e79487bb238b5e1a
+PASS Balanced 55b27016d66ce86435cc6f8e5aa540b2316f321e9a1e9523aa1a789cf013342c
+PASS Result d14806fd9c99a6a5777c54f74740ddf5cde09b80b1a627483dfbbd103066e4f9
+PASS WalkMoments 26e87102cf79949d02a90b53ad476b38cab61312bbc4dc8ca687e98ac1e9bf98
+PASS SpectralIntegral cdf32aec0746148b6c6fe6553cc391892b81f3cd47ce6d9348c607a0879f0a24
+PASS VonGap 5792d2a466c75db786447b0d115130786e2e3990575ac9c0f15ed0367f812810
+PASS EntropyBound a92f5b1025d040483f4d77c04d57599976609c8f578aa8f83c30e8073bd14599
+PASS Sharpness 5739a2fec4d4110e41e2fecab8d85ea3ae135d973787c1dec2c02d5294197d44
+PASS HiddenEntanglement 23d4dbabf1da0f55c6d29e8546dd704d748fe8a8542897ef5c32ca0394ecbc3b
+COMPLETE 34 strict + native modules
+
+Strict compiler/axiom reports, exact source-only build:
+
+[Balanced.strict]
+'GaussianLoops.Tilt.balanced_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Blind.strict]
+'GaussianLoops.Tilt.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.blind_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CactusAMGM.strict]
+'HiddenCactus.normalized_cycle_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCactus.average_ge_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCactus.normalized_forest_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CactusAcyclic.strict]
+'HiddenCactus.actual_acyclic_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CactusDetExpansion.strict]
+'HiddenCactus.actual_pattern_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CactusDetMin.strict]
+'HiddenCactus.actual_normalized_det_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CactusForestDet.strict]
+'HiddenCactus.actual_forest_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CactusOrbit.strict]
+'HiddenCactus.product_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CactusRotationInvariance.strict]
+'HiddenCactus.forest_rotate' depends on axioms: [propext, Quot.sound]
+'HiddenCactus.roots_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenCactus.weight_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Ceiling.strict]
+'GaussianLoops.Tilt.flat_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.flat_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Connected.strict]
+'GaussianLoops.Tilt.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CycleFactor.strict]
 'GaussianLoops.cycle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.cycle_det_general' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.cycle_det_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.cycle_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.cycle_entropy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.cycle_log_det_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking RingEntropy.lean
-'GaussianLoops.RingExample.ring_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Skew.lean
-Checking TiltGap.lean
-'GaussianLoops.Tilt.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Repeat.lean
-'GaussianLoops.Tilt.copies_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.copies_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.copies_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Blind.lean
-'GaussianLoops.Tilt.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.blind_K' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Network.lean
-Checking Mix.lean
+
+[EntropyBound.strict]
+'GaussianLoops.Tilt.local_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Extremes.strict]
+'GaussianLoops.spectral_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.spectral_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.modes_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.entropy₂_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.entropy₂_active_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[HiddenEntanglement.strict]
+'GaussianLoops.Tilt.hidden_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.local_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.lower_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Links.strict]
+
+[LogTail.strict]
+'GaussianLoops.Tilt.log_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Marginals.strict]
+'GaussianLoops.excess_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.interaction_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.singleton_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.observed_eq_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.observed_injective_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Marker.strict]
+'GaussianLoops.Tilt.weave_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Mix.strict]
 'GaussianLoops.Tilt.state_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.state_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.state_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Spectra.lean
+
+[Network.strict]
+
+[Repeat.strict]
+'GaussianLoops.Tilt.copies_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.copies_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.copies_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Result.strict]
+'GaussianLoops.Tilt.fixes_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.inequivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[RingEntropy.strict]
+'GaussianLoops.RingExample.ring_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Sharpness.strict]
+'GaussianLoops.Tilt.lower_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ShiftCycle.strict]
+'GaussianLoops.shiftCycle_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.shiftCycle_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Shifted.strict]
+'GaussianLoops.Tilt.shifted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Skew.strict]
+
+[Spectra.strict]
 'GaussianLoops.Tilt.small' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.edge_of_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Marker.lean
-'GaussianLoops.Tilt.weave_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Connected.lean
-'GaussianLoops.Tilt.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Result.lean
-'GaussianLoops.Tilt.fixes_half' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.inequivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Thermal.lean
-'GaussianLoops.Tilt.thermal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking SpectralIntegral.lean
+
+[SpectralIntegral.strict]
 'GaussianLoops.Tilt.mode_shift_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.strictly_active' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.von_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.von_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Shifted.lean
-'GaussianLoops.Tilt.shifted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking VonGap.lean
+
+[Thermal.strict]
+'GaussianLoops.Tilt.thermal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TiltGap.strict]
+'GaussianLoops.Tilt.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[VonGap.strict]
 'GaussianLoops.Tilt.net_von' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.von_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianLoops.Tilt.entanglement' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking WalkMoments.lean
+
+[WalkMoments.strict]
 'GaussianLoops.Tilt.local_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking LogTail.lean
-'GaussianLoops.Tilt.log_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking EntropyBound.lean
-'GaussianLoops.Tilt.local_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Balanced.lean
-'GaussianLoops.Tilt.balanced_small' depends on axioms: [propext, Classical.choice, Quot.sound]
-Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
-Using a fresh output directory with prebuilt Mathlib and dependencies.
-Checking Ceiling.lean
-'GaussianLoops.Tilt.flat_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.flat_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Sharpness.lean
-'GaussianLoops.Tilt.lower_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking HiddenEntanglement.lean
-'GaussianLoops.Tilt.hidden_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.local_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GaussianLoops.Tilt.lower_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

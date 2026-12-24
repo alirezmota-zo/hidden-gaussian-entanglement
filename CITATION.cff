@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this preprint or its accompanying proofs, please cite the exact revision."
+title: "How much Gaussian entanglement can local spectra miss?"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+version: "2026-12-24"
+date-released: 2026-12-24
+repository-code: "https://github.com/alirezmota-zo/hidden-gaussian-entanglement"
+url: "https://github.com/alirezmota-zo/hidden-gaussian-entanglement"
+keywords:
+  - Gaussian states
+  - marginal spectra
+  - entanglement entropy
+  - cactus graphs
+  - weighted cycles
+preferred-citation:
+  type: unpublished
+  title: "How much Gaussian entanglement can local spectra miss?"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/hidden-gaussian-entanglement"
