@@ -25,15 +25,15 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, entanglement, margi
 \widowpenalty=10000
 \raggedbottom
 \title{How much Gaussian entanglement\\can local spectra miss?}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{24 December 2026}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 For every fixed \(k\), we construct two connected pure Gaussian systems with the same reduced spectrum on every set of at most \(k\) oscillators. The mean occupation is \(25/44\) at every site. The one- and two-site spectra identify a particular half of the system, yet the entropy of that very half differs by an amount proportional to the system size. No permutation followed by single-site unitaries identifies the states.
 
-We also determine, up to constants, how the largest possible hidden R\'enyi-2 entropy per site decays with \(k\) under a uniform bound on the symplectic eigenvalues. The matching examples are signed rings coupled by local interferometers. In the same examples the von Neumann entropy gap per site decays only as \(k^{-3}\), with an explicit coefficient involving \(\zeta(3)\). We prove weighted-cycle determinant extremality and sharp leading constants for both entropy gaps when the absolute cut adjacency is a bipartite cactus contraction. The subsequent preprint on bounded energy establishes a general von Neumann bound of order $k^{-2}$ and a folded-cube lower bound of order $k^{-5/2}$. Lean verifies the main connected construction and the new normalized stochastic-cycle determinant inequality.
+We also determine, up to constants, how the largest possible hidden R\'enyi-2 entropy per site decays with \(k\) under a uniform bound on the symplectic eigenvalues. The matching examples are signed rings coupled by local interferometers. In the same examples the von Neumann entropy gap per site decays only as \(k^{-3}\), with an explicit coefficient involving \(\zeta(3)\). We prove weighted-cycle determinant extremality and sharp leading constants for both entropy gaps when the absolute cut adjacency is a bipartite cactus contraction. The subsequent preprint on bounded energy establishes a general von Neumann bound of order $k^{-2}$ and a folded-cube lower bound of order $k^{-5/2}$. Lean verifies the main connected construction and the normalized stochastic-cycle determinant inequality.
 \end{abstract}
 
 \noindent\textbf{Keywords} \quad Gaussian entanglement, quantum marginal problem, local spectra, moment matching, signed cycles, Chebyshev approximation.\\
@@ -346,7 +346,7 @@ For the von Neumann claim fix \(0<\epsilon<1\). For \(0\le x\le1-\epsilon\) repl
 The normalized contribution of that interval to the absolute difference is bounded by a constant depending only on \(E\) times \(\epsilon+\int_{1-\epsilon}^1|\log(1-x^2)|\,dx\). Now use \eqref{eq:int} and let \(\epsilon\downarrow0\).
 \end{proof}
 
-The fixed-\(k\) examples and Theorem~\ref{th:energy} originally left open whether an extensive gap can persist for cutoff $k(N)\to\infty$ under an occupation bound alone. This question was subsequently answered affirmatively in \cite{growing}: at each positive occupation ceiling its connected examples give a fixed positive normalized entropy gap along a sequence with $k$ growing on the order of $\sqrt{\log\log N}$. The present upper theorem still limits the possible cutoff growth; the subsequent construction does not attain its $\sqrt N$ threshold. No new energy-only lower result is claimed in this revision.
+The fixed-\(k\) examples and Theorem~\ref{th:energy} originally left open whether an extensive gap can persist for cutoff $k(N)\to\infty$ under an occupation bound alone. This question was subsequently answered affirmatively in \cite{growing}: at each positive occupation ceiling its connected examples give a fixed positive normalized entropy gap along a sequence with $k$ growing on the order of $\sqrt{\log\log N}$. The present upper theorem still limits the possible cutoff growth; the subsequent construction does not attain its $\sqrt N$ threshold.
 
 \section{Verification and scope}\label{sec:verification}
 The supplement contains the original 27 and seven additive Lean modules with a pinned Mathlib dependency. The main declarations below lie in \texttt{GaussianLoops.Tilt}. The finite lists in the code are multisets of squared symplectic eigenvalues, with multiplicities.
@@ -391,7 +391,9 @@ Sparse, \(q=1/4\) & 32 & 5,488 & \(5.33\cdot10^{-15}\) & 1.00131 & 2.27951\\
 For the sparse family with \(q=1/4\), the scaled difference \(m^3\Delta\Soo(A)/N\) at \(m=512\) is \(3.73986\), compared with the limit \(3.73973\). These are synthetic numerical checks. An independent Fraction-arithmetic script additionally checked 300 rational stochastic-cycle cases (five sizes, 15 weight assignments each and four $z$ values) and 1,440 one-flip determinant contrasts on a weighted 16-site cactus with three cycles and extra branches. Every exact inequality passed. These finite tests do not replace the general proof.
 
 \paragraph{Status.}
-This manuscript is a research draft. The classical signed-graph principal-minor reconstruction uses chordless cycle products \cite{es,loewy,rkt,dpp,brunel}; the rooted-forest determinant expansion is classical \cite{forest}; the normalized rotation-orbit AM--GM comparison and the entropy extremal rate are the present contribution in the specified Gaussian class, not that reconstruction principle. Targeted literature searches located no identical weighted-cycle normalized determinant or Gaussian cactus rate theorem, but do not establish historical priority. The general spectral-ceiling and energy-only progress of the subsequent preprint \cite{growing} is distinct from this cactus result. The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computations, literature review and drafting; Google Gemini assisted with mathematical critique and refinement. The manuscript has not been peer reviewed.
+This manuscript is a research draft. The classical signed-graph principal-minor reconstruction uses chordless cycle products \cite{es,loewy,rkt,dpp,brunel}; the rooted-forest determinant expansion is classical \cite{forest}; the normalized rotation-orbit AM--GM comparison and the entropy extremal rate are proved here for the specified Gaussian class. The general spectral-ceiling and energy-only progress of the subsequent preprint \cite{growing} is distinct from this cactus result. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computations, literature review and drafting. Google Gemini assisted with mathematical critique and refinement. The manuscript has not been peer reviewed.
 
 \newpage
 \begin{thebibliography}{14}\small

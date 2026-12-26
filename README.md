@@ -1,5 +1,7 @@
 # How much Gaussian entanglement can local spectra miss?
 
+**Revision of 26 December 2026.** The byline, dedication and contribution statement have been standardized. The statements, assumptions and proof arguments are unchanged.
+
 Ali Reza Motavalli · Independent researcher · 22 December 2026, revised 24 December 2026 · Unrefereed research preprint
 
 [Paper](hidden.pdf) · [LaTeX](hidden.tex) + [cactus extension](CactusExtension.tex) · [complete reproducibility ZIP](hidden_entanglement_complete.zip) · [Main Lean theorem](lean/HiddenEntanglement.lean) · [Build](verification.txt) · [Kernel replay](kernel-replay.txt) · [Numerics](checks.txt)
@@ -12,7 +14,7 @@ The Rényi-2 difference on A is 2n log((1+2⁻ᵐ)/(1−2⁻ᵐ)) nats. The von 
 
 ## Revised weighted-cycle and cactus extremality
 
-The uniformly weighted cycle maximizes the determinant contrast of a single sign twist among positive weighted simple-cycle contractions. Under the specified flat-involution Gaussian model, a balanced bipartite cactus cut with absolute adjacency norm ≤1 has asymptotically sharp von Neumann hidden gap per site (7/4)ζ(3)(L−1)m₀⁻³, where m₀=2(⌊k/2⌋+1), and sharp asymptotic Rényi-2 gap 2q^(m₀/2)/m₀ with q=(√L−1)/(√L+1). Finite upper and lower bounds differ by the factor m₀/(m₀−1). The proof uses the classical matrix-forest expansion and a new normalized rotation-orbit AM–GM comparison, then a Schur complement telescoping argument.
+The uniformly weighted cycle maximizes the determinant contrast of a single sign twist among positive weighted simple-cycle contractions. Under the specified flat-involution Gaussian model, a balanced bipartite cactus cut with absolute adjacency norm ≤1 has asymptotically sharp von Neumann hidden gap per site (7/4)ζ(3)(L−1)m₀⁻³, where m₀=2(⌊k/2⌋+1), and sharp asymptotic Rényi-2 gap 2q^(m₀/2)/m₀ with q=(√L−1)/(√L+1). Finite upper and lower bounds differ by the factor m₀/(m₀−1). The proof uses the classical matrix-forest expansion and a normalized rotation-orbit AM–GM comparison, then a Schur complement telescoping argument.
 
 This class-specific result does not close the unrestricted spectral-ceiling problem. The subsequent [bounded-energy Gaussian entanglement preprint](https://github.com/alirezmota-zo/bounded-energy-gaussian-entanglement) already establishes growing-cutoff energy-only persistence, unrestricted O(k⁻²) and folded-cube Ω(k⁻⁵ᐟ²) bounds, and the sharp relaxed moment-only Θ(k⁻²) barrier. The preceding manuscript remains available at [commit 405b568](https://github.com/alirezmota-zo/hidden-gaussian-entanglement/tree/405b5687b3bb248724cbebad7131d6ef7bdd68f8).
 
@@ -56,4 +58,10 @@ With Python 3 and NumPy, run `python3 -B checks.py` from the extracted directory
 
 Build the paper with `tectonic hidden.tex`. Verify the extracted payload with `shasum -a 256 -c SHA256SUMS`. Compiled Lean objects and third-party dependencies are excluded from the archive.
 
-The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation, literature review and drafting; Google Gemini assisted with mathematical critique and refinement. Priority is not established by the targeted search. The manuscript has not been peer reviewed.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.**  OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation, literature review and drafting; Google Gemini assisted with mathematical critique and refinement. The manuscript has not been peer reviewed.
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
